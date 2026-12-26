@@ -165,7 +165,10 @@ from borsapy.market import companies, search_companies
 from borsapy.multi import Tickers, download
 from borsapy.portfolio import Portfolio
 from borsapy.replay import ReplaySession, create_replay
-from borsapy.scanner import ScanResult, TechnicalScanner, scan
+try:
+    from borsapy.scanner import ScanResult, TechnicalScanner, scan
+except ImportError:
+    ScanResult = TechnicalScanner = scan = None
 from borsapy.screener import Screener, screen_stocks, screener_criteria, sectors, stock_indices
 from borsapy.search import (
     search,
